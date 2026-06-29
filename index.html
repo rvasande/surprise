@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 8th Anniversary, Aboli 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --rose: #C2185B;
+      --blush: #F8BBD0;
+      --deep: #880E4F;
+      --cream: #FFF8F9;
+      --gold: #D4A017;
+      --text: #3B1F2B;
+      --soft: #9E5F7A;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating petals */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      width: 12px;
+      height: 16px;
+      background: radial-gradient(ellipse at 40% 30%, #F48FB1, #C2185B88);
+      border-radius: 60% 40% 60% 40% / 60% 60% 40% 40%;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 8px 60px #C2185B22, 0 2px 16px #0001;
+      padding: 56px 48px 48px;
+      max-width: 520px;
+      width: 92%;
+      text-align: center;
+      border: 1.5px solid #F8BBD0;
+      animation: floatIn .8s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(32px) scale(.97);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .eight-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--deep));
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      box-shadow: 0 4px 24px #C2185B55;
+      margin-bottom: 20px;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,
+      100% {
+        box-shadow: 0 4px 24px #C2185B55;
+      }
+      50% {
+        box-shadow: 0 4px 40px #C2185Baa;
+      }
+    }
+
+    .eyebrow {
+      font-size: .75rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      line-height: 1.2;
+      color: var(--deep);
+      margin-bottom: 6px;
+    }
+    h1 span {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .hearts {
+      font-size: 1.4rem;
+      margin: 12px 0 22px;
+      letter-spacing: .3em;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blush), transparent);
+      margin: 22px 0;
+    }
+
+    .question {
+      font-size: 1.15rem;
+      color: var(--text);
+      line-height: 1.55;
+      margin-bottom: 30px;
+    }
+    .question strong {
+      color: var(--rose);
+      font-weight: 700;
+    }
+
+    /* YES / NO buttons */
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+      position: relative;
+    }
+
+    .btn {
+      padding: 14px 40px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-yes {
+      background: linear-gradient(135deg, var(--rose), var(--deep));
+      color: white;
+      box-shadow: 0 4px 20px #C2185B44;
+    }
+    .btn-yes:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px #C2185B55;
+    }
+
+    .btn-no {
+      background: white;
+      color: var(--soft);
+      border: 1.5px solid var(--blush);
+      /* position will be managed by JS, but we keep a base */
+      position: static;
+      transition: none;
+    }
+
+    /* Options screen */
+    #options-screen {
+      display: none;
+      animation: floatIn .6s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .option-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--deep);
+      margin-bottom: 6px;
+    }
+    .option-sub {
+      font-size: .9rem;
+      color: var(--soft);
+      margin-bottom: 28px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .opt-btn {
+      background: var(--cream);
+      border: 1.5px solid var(--blush);
+      border-radius: 16px;
+      padding: 20px 12px;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Lato', sans-serif;
+      color: var(--text);
+    }
+    .opt-btn:hover {
+      border-color: var(--rose);
+      background: #FFF0F4;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px #C2185B22;
+    }
+    .opt-btn .icon {
+      font-size: 1.8rem;
+    }
+    .opt-btn .label {
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--deep);
+    }
+
+    /* Chosen screen */
+    #chosen-screen {
+      display: none;
+      animation: floatIn .6s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .chosen-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 14px;
+    }
+    .chosen-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--deep);
+      margin-bottom: 10px;
+    }
+    .chosen-sub {
+      font-size: .95rem;
+      color: var(--soft);
+      line-height: 1.6;
+    }
+
+    /* Responsive: keep no button inside view */
+    @media (max-width: 480px) {
+      .card {
+        padding: 36px 20px 32px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .btn {
+        padding: 12px 28px;
+        font-size: 0.9rem;
+      }
+      .btn-row {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Petals -->
+  <div class="petals" id="petals"></div>
+
+  <div class="card">
+
+    <!-- Main screen -->
+    <div id="main-screen">
+      <div class="eight-badge">8</div>
+      <p class="eyebrow">Eight beautiful years</p>
+      <h1>Happy 8th Anniversary,<br /><span>Aboli</span> 🌸</h1>
+      <div class="hearts">♥ ♥ ♥</div>
+
+      <div class="divider"></div>
+
+      <p class="question">
+        You are my favourite person in every universe. 💕<br /><br />
+        Can we go on a date on <strong>8th July</strong>? 🗓️
+      </p>
+
+      <div class="btn-row" id="btnRow">
+        <button class="btn btn-yes" onclick="showOptions()">Yes 💖</button>
+        <button class="btn btn-no" id="noBtn" onmouseenter="runAway()" ontouchstart="runAway()">No 🙈</button>
+      </div>
+    </div>
+
+    <!-- Options screen -->
+    <div id="options-screen">
+      <div class="hearts">🎉 YAY! 🎉</div>
+      <p class="option-title">You said YES! 😍</p>
+      <p class="option-sub">Now pick our perfect date, Aboli —</p>
+
+      <div class="options-grid">
+        <button class="opt-btn" onclick="chosen('🚗', 'Long Drive', 'Windows down, music up, and you by my side. Best road trip ever!')">
+          <span class="icon">🚗</span>
+          <span class="label">Long Drive</span>
+        </button>
+        <button class="opt-btn" onclick="chosen('🍽️', 'Romantic Dinner', 'A cozy table for two, candles, great food, and even better company.')">
+          <span class="icon">🍽️</span>
+          <span class="label">Dinner</span>
+        </button>
+        <button class="opt-btn" onclick="chosen('🛍️', 'Shopping', 'Anything you want, it\'s yours today. Zero judgement, infinite bags! 😄')">
+          <span class="icon">🛍️</span>
+          <span class="label">Shopping</span>
+        </button>
+        <button class="opt-btn" onclick="chosen('🎁', 'Surprise Me!', 'Leave it all to me. I promise it\'ll be a day you\'ll remember forever. 💫')">
+          <span class="icon">🎁</span>
+          <span class="label">Surprise Me!</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chosen screen -->
+    <div id="chosen-screen">
+      <div class="chosen-emoji" id="chosenEmoji"></div>
+      <p class="chosen-title" id="chosenTitle"></p>
+      <p class="chosen-sub" id="chosenSub"></p>
+      <div class="divider" style="margin-top:24px"></div>
+      <p style="margin-top:20px;font-size:.85rem;color:var(--soft)">8th July is now officially our day 💕<br />I love you more than words can say, Aboli.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // ---- Petals ----
+    const petalsCont = document.getElementById('petals');
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.width = (8 + Math.random() * 10) + 'px';
+      p.style.height = (12 + Math.random() * 14) + 'px';
+      p.style.animationDuration = (5 + Math.random() * 8) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      petalsCont.appendChild(p);
+    }
+
+    // ---- NO button behavior ----
+    const noBtn = document.getElementById('noBtn');
+    const btnRow = document.getElementById('btnRow');
+    let noBtnHidden = false;
+
+    // Initial placement: right beside YES (in flow)
+    function resetNoButtonPosition() {
+      // Remove any fixed positioning so it returns to normal flow
+      noBtn.style.position = 'static';
+      noBtn.style.left = 'auto';
+      noBtn.style.top = 'auto';
+      noBtn.style.transform = 'none';
+      noBtn.style.display = 'inline-block';
+      noBtnHidden = false;
+    }
+
+    // Place NO button beside YES (static, inline-block)
+    // This runs on load and resize
+    function placeNoBtnInline() {
+      // If the button was hidden or fixed, reset it
+      if (noBtn.style.position === 'fixed' || noBtn.style.display === 'none') {
+        // only reset if we are still on main screen
+        const mainScreen = document.getElementById('main-screen');
+        if (mainScreen.style.display !== 'none') {
+          resetNoButtonPosition();
+        }
+      }
+      // Ensure it's displayed
+      if (document.getElementById('main-screen').style.display !== 'none') {
+        noBtn.style.display = 'inline-block';
+      }
+    }
+
+    // Run away: move to a random position inside viewport (fixed)
+    function runAway() {
+      // Only run if main screen is visible and button is not hidden
+      const mainScreen = document.getElementById('main-screen');
+      if (mainScreen.style.display === 'none') return;
+      if (noBtnHidden) return;
+
+      // Switch to fixed positioning
+      noBtn.style.position = 'fixed';
+      noBtn.style.display = 'inline-block';
+
+      const margin = 20;
+      const btnW = noBtn.offsetWidth || 100; // fallback
+      const btnH = noBtn.offsetHeight || 48;
+
+      // Ensure button stays within viewport
+      const maxX = Math.max(0, window.innerWidth - btnW - margin);
+      const maxY = Math.max(0, window.innerHeight - btnH - margin);
+
+      let x = margin + Math.random() * maxX;
+      let y = margin + Math.random() * maxY;
+
+      // Extra safety: clamp values
+      x = Math.min(Math.max(x, margin), window.innerWidth - btnW - margin);
+      y = Math.min(Math.max(y, margin), window.innerHeight - btnH - margin);
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.transform = 'none';
+
+      // Make sure it's visible (z-index)
+      noBtn.style.zIndex = '999';
+    }
+
+    // ---- Screen transitions ----
+    function showOptions() {
+      const mainScreen = document.getElementById('main-screen');
+      mainScreen.style.display = 'none';
+      // Hide NO button (it's inside main screen)
+      noBtn.style.display = 'none';
+      noBtnHidden = true;
+      document.getElementById('options-screen').style.display = 'block';
+    }
+
+    function chosen(emoji, title, sub) {
+      document.getElementById('options-screen').style.display = 'none';
+      const cs = document.getElementById('chosen-screen');
+      cs.style.display = 'block';
+      document.getElementById('chosenEmoji').textContent = emoji;
+      document.getElementById('chosenTitle').textContent = title + '! 🎊';
+      document.getElementById('chosenSub').textContent = sub;
+      // Hide no button if still visible
+      noBtn.style.display = 'none';
+      noBtnHidden = true;
+    }
+
+    // ---- Reset / reposition on resize and load ----
+    function handleResize() {
+      const mainScreen = document.getElementById('main-screen');
+      if (mainScreen.style.display === 'none') {
+        // If we're not on main screen, keep no button hidden
+        return;
+      }
+      // If no button is fixed, ensure it stays within bounds
+      if (noBtn.style.position === 'fixed') {
+        const margin = 20;
+        const btnW = noBtn.offsetWidth || 100;
+        const btnH = noBtn.offsetHeight || 48;
+        let left = parseFloat(noBtn.style.left) || margin;
+        let top = parseFloat(noBtn.style.top) || margin;
+        // Clamp
+        left = Math.min(Math.max(left, margin), window.innerWidth - btnW - margin);
+        top = Math.min(Math.max(top, margin), window.innerHeight - btnH - margin);
+        noBtn.style.left = left + 'px';
+        noBtn.style.top = top + 'px';
+      } else {
+        // If it's static, just ensure it's visible
+        resetNoButtonPosition();
+      }
+    }
+
+    // Ensure NO button is beside YES on load
+    window.addEventListener('load', function() {
+      resetNoButtonPosition();
+      // small delay to let layout settle
+      setTimeout(() => {
+        placeNoBtnInline();
+      }, 50);
+    });
+
+    window.addEventListener('resize', handleResize);
+
+    // Also if the user clicks "Yes", we hide the no button,
+    // but if they somehow go back (not possible in this flow),
+    // we keep it hidden.
+    // Additional touch/mouse event to prevent no button from leaving viewport
+    document.addEventListener('touchmove', function(e) {
+      // If no button is fixed, keep it in bounds on scroll
+      if (noBtn.style.position === 'fixed') {
+        handleResize();
+      }
+    });
+
+    // Override: when mouse leaves the button, we keep it where it is,
+    // but we also want to make sure it doesn't go out of page.
+    // We'll also call runAway with a safety clamp.
+    const originalRunAway = runAway;
+    runAway = function() {
+      const mainScreen = document.getElementById('main-screen');
+      if (mainScreen.style.display === 'none') return;
+      if (noBtnHidden) return;
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.display = 'inline-block';
+
+      const margin = 20;
+      const btnW = noBtn.offsetWidth || 100;
+      const btnH = noBtn.offsetHeight || 48;
+
+      // Use viewport dimensions
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      // Clamp to viewport with margin
+      let x = margin + Math.random() * (vw - btnW - 2 * margin);
+      let y = margin + Math.random() * (vh - btnH - 2 * margin);
+
+      x = Math.min(Math.max(x, margin), vw - btnW - margin);
+      y = Math.min(Math.max(y, margin), vh - btnH - margin);
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.zIndex = '999';
+    };
+
+    // Re-apply initial placement after any layout shift
+    // Also when the card is fully loaded
+    setTimeout(() => {
+      resetNoButtonPosition();
+    }, 100);
+  </script>
+</body>
+</html>
